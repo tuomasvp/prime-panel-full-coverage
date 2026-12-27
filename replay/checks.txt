@@ -1,0 +1,14 @@
+Finite prime panel with Y = 216 and rows [223, 227, 229, 233, 239, 241]
+Increasing columns = 320 first = 17 last = 52433
+PASS  Walsh coefficients, smoothing at 3 nodes, interpolation and 3 kernels at all 64 centers
+PASS  Translated joint-hit counts and signed slot expansion on 1440 ordered cases
+PASS  First-failure recursion on 128 hit sets and 96 short-witness inequalities
+PASS  Block projection, unequal type means and compressed trace under all 16 translations
+PASS  Fair allocation against inclusion-exclusion and 48 telescoping prefix identities
+PASS  Single-flip inner product against 15 direct coordinate deletions
+PASS  Fair split mean and variance in 57 cases
+PASS  Bilinear Taylor identity for the final split on all 64 sign assignments
+PASS  Central Poisson moment polynomials from two recursions in 100 cases
+PASS  Exact division of fair continuation load in 48 cases
+PASS  All 448 sphere multipliers, 21 pair identities and full-to-block degree bound
+All finite checks passed. The asymptotic estimates and B14 cancellation are outside this test.

@@ -1,0 +1,583 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.91]{helvet}
+\usepackage{booktabs,microtype,fancyhdr,xcolor}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=23mm,headheight=23pt,headsep=13pt,footskip=27pt]{geometry}
+\definecolor{ink}{HTML}{182B3D}
+\definecolor{teal}{HTML}{006862}
+\definecolor{grey}{HTML}{4B6071}
+\definecolor{fog}{HTML}{EAF4F2}
+\definecolor{gold}{HTML}{975010}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={An unconditional bound for full coverage},pdfauthor={Tuomas Peronvuo}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal} TUOMAS PERONVUO\hspace{9pt}{\color{grey} / \hspace{6pt} ARITHMETIC PROBABILITY}}
+\fancyhead[R]{\small\sffamily\color{grey}27 DECEMBER 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{grey}Tuomas Peronvuo (Independent Researcher) \quad\textbullet\quad 27 December 2026}
+\fancyfoot[R]{\small\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{teal}\leaders\hrule height \headrulewidth\hfill}}
+\setlength{\parskip}{5.8pt plus .6pt minus .4pt}\setlength{\parindent}{0pt}
+\linespread{1.035}
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\hd}[2]{\par{\color{teal}\sffamily\small\bfseries #1\par}\vspace{1pt}{\fontsize{21}{24}\selectfont\bfseries #2\par}\vspace{2pt}}
+\newcommand{\sh}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{teal}\large #1\par}\nopagebreak}
+\newcommand{\tagline}[1]{{\sffamily\bfseries\color{teal}#1}\quad}
+\newcommand{\panel}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup}
+\newcommand{\E}{\mathbb E}\newcommand{\PP}{\mathbb P}\newcommand{\F}{\mathbb F}
+\newcommand{\ind}{\mathbf1}\newcommand{\ST}{\mathrm{ST}}
+\newcommand{\TV}{\mathrm{TV}}\newcommand{\sgn}{\{\pm1\}}
+\newcommand{\la}{\lambda}\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}\newcommand{\ov}{\overline}
+\newcommand{\pL}{\log_2 h}
+\newcommand{\pr}[2]{\href{https://github.com/tuomasvp/prism-prime-panel-covering/blob/main/manuscripts/Prism_#1.md}{#2}}
+\begin{document}\color{ink}\raggedbottom
+\newcommand{\HH}{\mathcal H}\newcommand{\WW}{\mathcal W}
+\newcommand{\cA}{\mathcal A}\newcommand{\GG}{\mathcal G}
+\newcommand{\Pois}{\operatorname{Pois}}
+\newcommand{\tv}{d_{\mathrm{TV}}}
+\newcommand{\negl}{\mathcal E}
+\newcommand{\bin}[2]{\binom{#1}{#2}}
+
+
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cT}{\mathfrak T}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\wh}{\widehat}
+\newcommand{\cl}{\sharp}
+\newcommand{\sg}{\{\pm1\}}
+\newcommand{\Rad}{\mathcal R}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\epsi}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tvn}{\mathrm{TV}}
+
+\hd{01 \quad MAIN RESULT}{An unconditional bound for full coverage}
+{\large\itshape Prime sign patterns, the last missing words and a shorter comparison}\par
+\vspace{1pt}{\sffamily\normalsize\color{ink}\textbf{Tuomas Peronvuo}\quad{\color{grey}Independent Researcher}\par}\vspace{2pt}
+Let $Y\to\infty$, $h=Y^{a+o(1)}$, $0<a<1/2$. Sample $h$ distinct primes $p_i$ in $(Y,2Y]$ uniformly in order. Take the increasing primes $\ell_j\equiv17\bmod 32$ outside that interval. Observe the words $w_j=((\ell_j/p_i))_{1\le i\le h}$ of Legendre symbols. Write
+\[
+ n=2^h,\qquad b=1/a-1,\qquad L=\log h,\qquad m_0=\log n .
+\]
+All logs are natural unless subscripted. Let $T_*$ be the first index at which all $n$ words have appeared. The sample of row primes is the only randomness in this experiment.
+
+\panel{\tagline{Theorem A}For every fixed $C>2/b$, put $d_C=\lceil C h/\log_2 h\rceil$. For the original increasing list,
+\[
+                 \PP\{T_*\le n\,2^{d_C}\}\longrightarrow1 .
+\]
+In fact, for every fixed $A>0$, with probability tending to one every word appears at least $(1-h^{-A})2^{d_C}$ times by then. No hypothesis on zeros is required.}
+
+\sh{At the original time}
+Set $T_0=\lfloor n(\log n+x)\rfloor$ with $x$ fixed. The same argument gives a lower bound for the count in \emph{every} translate of any prescribed set of at least $2^{d_C}$ words at $T_0$. This includes all coordinate projections obtained by ignoring $d_C$ rows. A second argument removes the Dirichlet GRH hypothesis from the signed comparison (B14) in the December manuscripts. Pages 19--23 also isolate the contribution from cells far below their mean, starting $\log_2\log h+O(1)$ rows closer to completion. The signed error remains to be estimated.
+
+\sh{Size of the remaining gap}
+For $Y=h^3$ one may take any $C>1$. The upper bound has $\log_2 T_*\le h+(1+o(1))h/\log_2 h$ in the one-sided probability sense. The conjectured center has $\log_2 T_0=h+\log_2 h+O(1)$. The ratio of the two time scales diverges. Since $T_*\ge n$, the result does give $\log T_*/\log n\to1$ in probability. Page 24 tests the actual completion event by exhaustive enumeration.
+
+\panel{All theorems are proved unconditionally without relying on computation (see page 18 for the AI-assistance disclosure, OpenAI Astra 6.3). The Poisson distribution of the final holes and the Gumbel limit for exact completion remain open.}
+\newpage
+\hd{02 \quad MORE PRECISE STATEMENT}{Simultaneous lower bounds at every center}
+Use coordinatewise multiplication on $\sg^h$. Let $N_y(T)$ count occurrences of word $y$ through $T$. Assume $n\le T\le n\exp(O(h/L))$ and write $m=T/n$. For a deterministic probability mass function $\pi$ on the sign cube define
+\[
+       D_\pi(z)=\frac{1}{m}\sum_y\pi(y)N_{zy}(T).
+\]
+Its average over $z$ is one on each realized panel.
+
+\panel{\tagline{Theorem B}Take any deterministic family of $n^{o(1)}$ such functions. If for a fixed $C>2/b$ each satisfies
+\[
+                   m/\|\pi\|_\infty\ \ge\ 2^{C h/\log_2 h},
+\]
+then for every fixed $A>0$, with probability tending to one,
+\[
+                     \min_{\pi,z}D_\pi(z)\ge 1-h^{-A}.             \tag{1}
+\]
+Theorem A follows by taking a point mass. For a uniform measure on a set $W$, (1) counts all visits to each translate of $W$, with multiplicity.}
+
+\sh{Two consequences at $T_0$}
+For every choice of $d_C$ ignored rows, all the other patterns occur at least $(1-h^{-A})2^{d_C}T_0/n$ times simultaneously with high probability. Use the uniform measure on the subgroup supported on the ignored rows. There are $\binom h{d_C}=n^{o(1)}$ choices. Ignoring more rows follows by summing the counts.
+
+Let $\mathcal R$ be the greatest Hamming distance of any word to the closest word observed by $T_0$. The ball of radius $r$ has size at least $(h/r)^r$ for integer $r\le h$, by the product formula for $\binom hr$. For every fixed $\epsilon>0$ this gives
+\[
+ \PP\left\{\mathcal R\le
+ \left\lceil\left(\frac{2(\log 2)^2}{b}+\epsilon\right)
+                    \frac{h}{\log h\,\log\log h}\right\rceil\right\}\to1 .
+\]
+Indeed $\log(h/r)\sim\log\log h$ for this choice. This distance estimate permits a center chosen after all primes have been seen.
+
+\sh{If the primes are sampled with replacement}
+The probability of a repeat is at most $\binom h2/P=o(1)$ for pool size $P$. Conditional on no repeat the experiment is exactly the one on page 1. Thus the conclusions in probability and bounded comparisons transfer. Raw moments can behave differently. On $p_1=p_2$ at least $n/2$ words are impossible forever, so even the expected number missing is at least $n/(2P)\to\infty$ in that variant. We keep the original distinct rows throughout.
+
+\sh{Plan}
+Pages 3--10 prove (1). Pages 11--17 treat the signed comparison at $T_0$. Pages 19--23 extend that proof to growing moments, giving a shorter comparison and a geometric restriction on the actual holes.
+\newpage
+\hd{03 \quad ARITHMETIC PREPARATION}{Exceptional pairs and a free sign}
+Let $\cP$ be the row pool, $P=|\cP|=h^{1/a+o(1)}$, $X=\ell_T=n^{1+o(1)}$ and $X/T=O(h)$. These estimates follow from the prime number theorem for a fixed progression. For fixed $0<c<c'<b$ set $s=\lfloor c\log_2 h\rfloor$ and $s'=\lfloor c'\log_2 h\rfloor$. We may take the nearest smaller even integer for $s$.
+
+For a tuple of distinct positions and any prescribed orientations $e_j=\pm1$ set $g_j(p)=e_j(\ell_j/p)$, with the indices drawn from that tuple. Call it regular if every nonempty subtuple $I$ and every orientation satisfy
+\[
+   \left|\E_{p,\epsilon}\prod_{j\in I}(1+\epsilon g_j(p))-1\right|
+                 \le h^{-\eta}.                                 \tag{2}
+\]
+Here $p$ is uniform on $\cP$, and one fair sign $\epsilon$ applies throughout the product. This equals the relative test for prescribed signs up to simultaneous reversal. In a count moment it comes from averaging a common uniform target translation $z$, with one independent sign per slot. It does not change the observations.
+
+\sh{An elementary sieve calculation}
+For any fixed $j\ge 1$, let $j$ positions vary. Suppose $w$ is a function of $p$ independent of these positions, with $\E_p w^2\le2h^u$. The proportion with
+$|\E_p w(p)\prod_{i=1}^j(\ell_i/p)|>h^{-2\eta}$ is at most
+\[
+ n^{-j(1-a(1+u+4\eta)-2\xi)+o(1)}                              \tag{3}
+\]
+for fixed $\xi>0$. We may exclude $O(\log h)$ previously frozen positions. Put $Q=X^j$, $l=\lceil\log Q/\log(2Y)\rceil$, $Z=(2Y)^l$. By reciprocity each unordered choice gives a distinct primitive quadratic character of conductor at most $Q$. Raise the normalized sum to the $l$th power and use the real-character large sieve on page 18. Pairing the $2l$ primes when their product is a square bounds the square diagonal by $(4l h^u/P)^l$. The $j!$ orders of a set are absorbed into the constant. Thus the fraction is bounded by
+\[
+ \frac{O_{j,\xi}((QZ)^\xi(Q+Z))}{(T-O(\log h))_j}
+                  \left(\frac{4l h^{u+4\eta}}P\right)^l .
+\]
+Here $(v)_j=v(v-1)\cdots(v-j+1)$. Since $Z\le2YQ$ and $lL=(ja+o(1))\log n$, this proves (3). All comparisons of tuple frequencies below use ordered distinct choices.
+\newpage
+\hd{04 \quad ARITHMETIC PREPARATION}{Two kinds of failure}
+Fix $\beta>0$ small enough that $4(1-a)>2+6\beta$. Choose $\eta,\xi>0$ sufficiently small that
+\[
+ 4(1-a(1+4\eta)-2\xi)>2+5\beta,\qquad
+             1-a(1+c'+4\eta)-2\xi>0,\quad c'+2\eta<b .
+\]
+Remove from the auxiliary count both ends of all pairs whose product of signs has absolute pool mean greater than $h^{-2\eta}$. Write $E$ for the set of removed positions and $T'=T-|E|$. By (3), $|E|\le n^{1-\beta}$ for large $h$. The positions are fixed in the original sequence. All final lower bounds restore them by monotonicity.
+
+\sh{Lemma 1. Uniform counting with frozen positions}
+For any desired fixed $H>2+6\beta$ one can take a fixed integer $k\ge4$ with the following property. Every irregular tuple outside $E$ of length at most $s'$ has a witness involving $j\le k$ variable positions. With all others frozen, the fraction of choices producing that witness is at most $n^{-2-5\beta}$, or $n^{-H}$ for the second kind below. There are $n^{o(1)}$ ways to specify a witness. Passing from $T$ to $T'$ in (3) costs $1+o(1)$.
+
+Take a shortest failing subtuple in (2). Expand the product, classifying terms of degree at least $k$ by their last $k$ chosen factors. The terms of degree below $k$ are individual parity means, zero at odd degrees. The remaining terms have the form
+\[
+ \E_{p,\epsilon}\prod_{i<\min J}(1+\epsilon g_i(p))
+                                      \prod_{j\in J}\epsilon g_j(p),\qquad |J|=k,
+\]
+with indices local to the failing subtuple. There are only $O_k((1+s')^k)$ summands. Some nonconstant summand exceeds $h^{-2\eta}$ in absolute value.
+
+\textbf{Short witness.} At degree $j<k$ this requires even $j\ge4$, by the pair exclusion. Apply (3) with $u=0$. The witness positions themselves have a large parity mean.
+
+\textbf{Long witness.} Average the factors outside $J$ together with $\epsilon^k$ over the fair sign, giving a weight $w(p)$. Its second moment is at most $2h^{c'}$ by Jensen, squaring the product and using minimality on the proper initial segment. Frozen choices violating this bound cannot witness a minimal failure. Apply (3) with $u=c'$ and $k$ sufficiently large.
+
+We will also use tuples having some short witness even if they pass (2). In order that such a witness forces failure on its own positions, we refine the definition on page 5.
+\newpage
+\hd{05 \quad UNIFORM TRANSFER}{Stopping at the first irregular extension}
+From now on regularity includes absence of every short witness on the tuple. This only adds tests of the first kind in Lemma 1. Minimal failure of (2) still uses precisely the proof on page 4. In particular any tuple containing a short witness is irregular under this convention.
+
+Work first with $d=h$ or $d=h-O(\log h)$ rows and $N=2^d$, $\mu=T'/N$, with $\mu\ge1/2$ and $\mu\le n^{C_0/\log_2 h}$ for a fixed sufficiently large $C_0$. Write $X_y$ for the count on these rows outside $E$. Use any set of $g\le s$ target names $zv_i$ where $z$ is a common uniform sign vector independent of the panel and the $v_i$ are deterministic. Multiplication is coordinatewise. Let $Z$ be their union count, $G_v$ the number of ordered distinct regular $v$-tuples of hits in this union, and $J_v$ the number of ordered extensions of such $v$-tuples by one further, distinct hit that cause irregularity. Set $G_0=1$.
+
+\sh{Hit estimates}
+For $v\le s'$ and $u<s'$,
+\[
+ \E G_v\le (g\mu)^v n^{o(1)},\qquad
+ \E J_u\le (g\mu)^{u+1} n^{-1-4\beta}.                         \tag{4}
+\]
+Indeed a regular $v$-tuple with assigned names has probability at most
+$N^{-v}(1+h^{-\eta})^d P^d/(P)_d=N^{-v}n^{o(1)}$. Drop the distinct-row restriction in the numerator of a nonnegative sum. For $J_u$ charge just the regular prefix and apply Lemma 1 to the tuple. The missing last probability costs at most $N\le n$. For first failures without a short witness the exponent in the second bound can be made arbitrarily negative by increasing $H$. The same bounds hold with fewer names if some of the offsets coincide.
+
+Let $\mathcal B$ be the event of a short witness among hits. If $v\le s$ and a regular hit tuple is present on $\mathcal B$, append unused positions of a short witness until the first failure. The original tuple is recovered from the prefix, so
+\[
+  \E[G_v\ind_{\mathcal B}]
+       \le\sum_{j=1}^k\E J_{v+j-1}
+       \le \mu^v n^{-1-3\beta}.                                \tag{5}
+\]
+Here $s+k\le s'$ eventually, $g^{s'}=n^{o(1)}$ and $\mu^k=n^{o(1)}$ for fixed $k$. This avoids a factor $\mu^{s'}$ on the short failures. At $v=0$ it also bounds $\PP(\mathcal B)$. In the absence of a short witness the probability of any irregular hit through $s'$ is at most $n^{1-H+c'C_0+o(1)}$ by the second version of (4).
+\newpage
+\hd{06 \quad UNIFORM TRANSFER}{One clipped field for all tests}
+Choose $B=\lceil\mu n^{B_0/\log_2 h}\rceil$ with $B_0(c'-c)>4+5\beta$. For each word separately replace $X_y$ by zero if $X_y>B$ or if its own hits contain an irregular tuple of size at most $s'$. Denote this count by $X_y^\cl$. The rule is identical for every subsequent test of the field. Take $H$ in Lemma 1 larger than $10+c'C_0+c B_0+10\beta$.
+
+\sh{Large counts}
+On $\{Z>B\}$, every regular $u$-tuple has at least $B-u$ possible extensions. Thus
+\[
+ (B-u)\E[G_u\ind_{\{Z>B\}}]\le
+             \E[G_{u+1}\ind_{\{Z>B\}}]+\E J_u.
+\]
+Iterate to $s'$ using (4). For $v\le s$ the normalized final term is bounded by $n^{o(1)}(2\mu/B)^{s'-v}$ and the terms from the $J_u$ form a geometric bound. Hence
+\[
+                 \E[G_v\ind_{\{Z>B\}}]\le\mu^v n^{-1-3\beta}. \tag{6}
+\]
+Taking $g=1,v=0$, (5)--(6) and a union over all names show that with probability $1-O(n^{-2\beta})$ the whole field is unchanged. For the union bound use $N$ times the random translated one-word probability. No uniformity in a particular nonrandom name is required.
+
+\sh{Mixed products}
+In the expectation of any product of $r\le s$ normalized counts $X^\cl_{zv_i}/\mu$ we may keep precisely the regular tuples of distinct assigned hit positions after identifying coincidences, with additive error $O(n^{-1-2\beta})$.
+
+To check this, partition equal positions first, dropping any incompatible assignment. A partition into $v$ blocks contributes the ordered factorial expression divided by $\mu^r$. There are $n^{o(1)}$ partitions. On $\mathcal B$ or $Z>B$ the regular side is bounded by (5)--(6). The clipped side before division is bounded by $\sum_i (X^\cl_{zv_i})^v$ since the product has degree $v$. Each power uses only regular hits of that single word and is bounded by $\sum_{u\le v} S(v,u)G_u$, using Stirling numbers of the second kind. The same estimates apply. The losses $\max(1,\mu^{-s})$ and the coefficient sums are $n^{o(1)}$.
+
+On the remaining irregular event $Z\le B$ without a short witness, both sides cost at most $B^v/\mu^r$ times the small probability on page 5. Else the expressions agree exactly. This also handles a short witness split across several different words.
+\newpage
+\hd{07 \quad UNIFORM TRANSFER}{A signed sum on short row sets}
+For $D=\lceil B_1 h/L\rceil$ with $B_1$ sufficiently large and fixed, define
+\[
+     \cT F=\sum_{\substack{U\subseteq[d]\\ |U|\le D}}
+           \sum_{I\subseteq U}(-1)^{|U|-|I|}\E_I F .
+\]
+In $\E_I$ the slots in $I$ use their true injection, the other slots use independent fair signs at every position, and the common shift $z$ is still uniform. This is a calculation of moments. The absolute coefficient mass is $\sum_{u\le D}\binom du2^u=n^{o(1)}$ and the signed mass is one.
+
+\sh{Lemma 2}
+For any deterministic offsets, even with repetitions, and $r\le s$,
+\[
+    \E\prod_{i=1}^r (X^\cl_{zv_i}/\mu)
+        =\cT\left(\prod_{i=1}^r (X_{zv_i}/\mu)\right)+O(n^{-1-\beta}). \tag{7}
+\]
+Products here and below normalize each factor separately. The comparison uses raw counts. Moreover for any fixed $|I|\le D$ its individual nonnegative expectation is $n^{o(1)}$ uniformly.
+
+On a regular tuple of $v$ distinct positions, let $1+f_j(p)$ be the normalized sign test in slot $j$, averaging the common bit, thus $2^v$ times its matching probability given $p$. Then $|\E_p f_j|\le h^{-\eta}$ and $\E_p f_j^2\le3h^{c'}$. Expand the product of $1+f_j$ over slots. The mean of a product of the $f_j$ on $u$ given slots is the coefficient of $\prod t_j$ in $\prod_p(1+\sum_j t_j f_j(p))$ divided by $(P)_u$. On $|t_j|=h^{\eta/2}/P$, the log modulus is bounded above by
+\[
+             uh^{-\eta/2}+O(u^2h^{c'+\eta}/P)=o(u)
+\]
+using $\log|1+w|\le\Re w+|w|^2/2$. Cauchy's bound gives $(e^2 h^{-\eta/2})^u$. Thus orders above $D$ cost at most $n^{-4-4\beta}$ by increasing $B_1$. Expanding the retained products of the $f_j$ gives precisely $\cT$ on regular tuples. Factors for coincident columns are the powers of $\mu^{-1}$ already accounted for on page 6.
+
+\sh{Restoring irregular tuples}
+For a single $I$, normalize each match by $N$ and average over distinct positions. Regular contributions are $n^{o(1)}$. On irregular tuples freeze all positions except a witness group of $j\le k$ from Lemma 1. Drop those $j$ tests at cost at most $2^{jD}=n^{o(1)}$ since only $|I|$ slots are genuine. The witness fraction costs $n^{-2-5\beta}$.
+\newpage
+\hd{08 \quad CENTERING}{Removing unknown short-row means}
+The remaining nonnegative product on page 7 is the same normalized comparison for $v-j$ positions. Induction from the empty product bounds every full average by $n^{o(1)}$, with irregular contribution $O(n^{-2-4\beta})$ at each order. Indeed the contraction coefficient, including the number of witnesses, is at most $n^{-2-4\beta}$, and the regular upper bound is uniform. Summing the partitions and the signed masses proves (7).
+
+\sh{Low degrees on the actual cube}
+Write $F=X/\mu$ and $\chi_S(y)=\prod_{i\in S}y_i$. Its Fourier coefficient is
+\[
+                   a_S=\frac{1}{T'}\sum_{\substack{j\le T\\j\notin E}}
+                                \prod_{i\in S}(\ell_j/p_i),
+\]
+where the sum uses positions through $T$. For any fixed $A>0$, with probability tending to one
+\[
+                   \sum_{1\le |S|\le D}|a_S|\le h^{-A}.          \tag{8}
+\]
+Bounded sizes use Siegel--Walfisz on the columns. The moduli including progression twists are polynomial in $h$, the characters have nontrivial odd part, and deleting the dyad and $E$ has exponentially small normalized cost.
+
+For size $v$, take $l=\lceil 2v\log(2Y)/\log X\rceil=O_{B_1}(1)$. The multiplicative large sieve on the $l$th power gives $\sum_{|S|=v}|a_S|^{2l}\ll_{B_1}h^l$ over all row \emph{pool} subsets. Indeed the length is $X^l$, the moduli squared are at most this, and the coefficient square sum is at most $l!/(T')^l$ by unique factorization. Hence the expected sum of moduli on the panel at size $v$ is at most
+\[
+                 O_{B_1}(\sqrt h)\binom dv\binom Pv^{-1/(2l)} .
+\]
+For $l=1$ this is at most $O(\sqrt h)(eh/\sqrt P)^v$, giving arbitrary power savings after a sufficiently large fixed initial range. For $l>1$, $v\gg h/L$, the numerator binomial is $n^{o(1)}$ and the denominator is $n^{\Omega(1)}$. Markov proves (8).
+
+\sh{Why this helps}
+Let $R$ be the Fourier projection onto degrees at most $D$. Its convolution kernel has counting $\ell^1$ norm at most $\sum_{v\le D}\binom dv=n^{o(1)}$. In each $\E_I$, conditional on the exposed primes, the mean field depends only on the slots of $I$. Thus $1-R$ kills this mean exactly. On the true panel $RF$ is uniformly close to one by (8).
+\newpage
+\hd{09 \quad CENTERING}{Kernels with zero low Fourier coefficients}
+For any signed kernel $K$ on the $d$-cube write $KF(z)=\sum_y K(y)F(zy)$ and take norms of $K$ in counting measure. Suppose $K$ annihilates all characters of degrees at most $D$, and put $W=\|K\|_1$, $M=\|K\|_\infty$. For even $2\le r\le s$ and $F^\cl=X^\cl/\mu$ we claim
+\[
+  \E|KF^\cl(z)|^r
+   \le n^{o(1)}\left\{(WM/\mu)^{r/2}
+                          +W^r n^{-1-\beta}\right\}.              \tag{9}
+\]
+The expectation includes the uniform center $z$. The Gram matrix argument on pages 11--14 will use the same cancellation locally.
+
+\sh{Proof}
+Expand the power and use (7), paying $W^r$ on its error. For a comparison fix the injection on $I$ and $z$. The quantity $KF(z)$ is a sum of independent column contributions of magnitude at most $M/\mu$. Their means sum to zero by the annihilation property. Their total variance is at most $(M/\mu)B$, with
+\[
+            B=\E_I\big[(|K|F)(z)\mid\text{exposed rows},z\big].
+\]
+The conditional $r$th moment is at most
+\[
+              (Cr)^r\{(MB/\mu)^{r/2}+(M/\mu)^r\}
+\]
+by integrating the scalar Bernstein tail for the centered summands. By Jensen and the last bound in Lemma 2, the average of $B^{r/2}$ over the exposed rows and $z$ is at most $W^{r/2} n^{o(1)}$. This averaging step avoids a worst-case factor $2^{|I|}$. Since $M\le W$, $\mu\ge1/2$ and $r=O(L)$, the remaining constants and signed mass cost $n^{o(1)}$. This proves (9).
+
+\sh{Diffuse kernels}
+For any family of $n^{o(1)}$ signed kernels $\pi$ with $\|\pi\|_1\le n^{o(1)}$ and $\|\pi\|_\infty\le n^{-\delta}$ for a fixed $\delta>0$, there is $\kappa>0$ such that with high probability
+\[
+                  \max_{\pi,z}|\pi(1-R)F(z)|\le n^{-\kappa}.     \tag{10}
+\]
+Indeed $K=\pi(1-R)$ has $W\le n^{o(1)}$ and $M\le n^{-\delta+o(1)}$. Take a fixed even $r$ with $\delta r/2>1+\beta$ in (9), then $\kappa r<\beta/2$. Multiply the uniform-center failure probability by $N$ and the family size. Undo clipping using page 6.
+\newpage
+\hd{10 \quad PROOF OF THEOREM B}{Recovering the unsmoothed count}
+Use $d=h$. Choose $2/C<c<c'<b$ in the preceding construction. The desired exponent margin is $cC/2>1$. Applying (9) at growing order directly to $\pi(1-R)$ would raise the norm of the low-degree projection to that order. The following interpolation keeps that cost within the margin.
+
+Let $P_t$ be convolution with the probability kernel $2^{-h}\prod_i(1+t y_i)$, $-1\le t\le1$. Its multiplier on $\chi_S$ is $t^{|S|}$. For a fixed $0<t_0<1$, use the nodes $t_j=t_0\cos(j\pi/D)$ for $0\le j\le D$. Let $w_j$ be the Lagrange weights evaluating polynomials of degree at most $D$ at $1$ from those nodes. The nodes decrease and $1>t_0$, so $\operatorname{sign} w_j=(-1)^j$. Interpolating the Chebyshev polynomial of degree $D$ gives
+\[
+       \sum_j |w_j|=\cosh(D\operatorname{arcosh}(1/t_0)),\qquad
+       K=\pi\left(1-\sum_j w_jP_{t_j}\right).
+\]
+This $K$ annihilates every degree up to $D$. With $J=1+\sum_j|w_j|$ we have $W\le J$ and $M\le J\|\pi\|_\infty$. Take $t_0$ sufficiently near one, after fixing $B_1$, that
+\[
+       J^s\le n^\rho,\qquad
+       0<\rho<\tfrac13\min\{\beta,cC/2-1\}.
+\]
+This is possible since $sD=O(h)$. The hypothesis on $m$ and $\mu/m=1+O(n^{-\beta})$ give $(\|\pi\|_\infty/\mu)^{s/2}\le n^{-cC/2+o(1)}$. Equation (9), followed by a union bound, therefore gives $\max_{\pi,z}|KF(z)|\le h^{-A-2}$ with high probability. The Markov cost $h^{(A+2)s}$ is $n^{o(1)}$.
+
+For every node, $\|P_{t_j}\|_\infty\le ((1+t_0)/2)^h$ for its probability kernel. Apply (10) to these kernels and convolve by $\pi$. Their total error after interpolation is at most $J n^{-\kappa}=o(h^{-A-2})$. The interpolated low degrees equal $\pi RF$ exactly, uniformly close to one by (8). This proves the two-sided estimate for the auxiliary counts. Restoring $E$ can only increase the counts, and changing the denominator from $\mu$ to $m$ costs $O(n^{-\beta})$ in the lower bound. This proves (1).
+
+\panel{The comparison is exact on low Fourier degrees, including the unknown conditional means. Uniformity at each individual center is obtained only after the moment bound has paid for all $2^h$ choices.}
+\newpage
+\hd{11 \quad THE ORIGINAL CLOCK}{What changes in the last rows?}
+Use $T=T_0$, $m=T/n$, $\lambda=e^{-x}$, $j=\lceil\log_2 h\rceil$ and $Q=2^j$. When $k$ rows remain and $q=2^k$, let $S_y$ be the original number of columns in each cell of the first $h-k$ rows. Define
+\[
+  \Lambda_k=q\sum_y(1-1/q)^{S_y},\qquad \Lambda_0=U,
+\]
+where $U$ is the number of missing words and $0^0=1$. The sum predicts the number of holes if the remaining signs were independent. All counts used to compute it are actual prime counts.
+
+\panel{\tagline{Theorem C}Unconditionally, on the nested original panels,
+\[
+   (\lambda-\Lambda_j)_+\ \xrightarrow{\Pr}\ 0,\qquad
+       \frac{|\Lambda_{j+1}-\lambda|}{1+\Lambda_j}
+                        \ \xrightarrow{\Pr}\ 0.                  \tag{11}
+\]
+As a consequence the signed comparison (B14) of \emph{Directional Covering} is necessary and sufficient for the full marginal Poisson law without assuming GRH. Pages 16--17 specify the exact statement. The random denominator in (11) matters.}
+
+\sh{The main estimate for the proof}
+On the $d=h-j$ dimensional cube put $N=2^d$, $\mu_0=T/N=Qm$, and $Z_y=(S_y-\mu_0)/\sqrt{\mu_0}$. Let $P_{\rm flip}$ average over a single uniform coordinate flip. All cube inner products use uniform measure. For each fixed $\omega>0$, with probability tending to one, simultaneously for every $R_0>0$ and every function $v$ supported on $Z_y<-R_0$,
+\[
+    \|P_{\rm flip}v\|_2
+           \le(\omega+2/R_0)\|v\|_2 .                        \tag{12}
+\]
+Only the lower tail is needed. This permits restoring all exceptional positions by monotonicity.
+
+\sh{Localization}
+Use the same auxiliary counts $X$ on this cube as before, and $\mu=T'/N$. Divide the $d$ coordinates into a sufficiently large fixed number of nearly equal blocks. Write $b_1$ for any block size, $M=2^{b_1}=n^{\alpha+o(1)}$, with $\alpha$ small and fixed. Each assignment on the other coordinates defines one $M$-point cube. We show a compressed second-moment estimate simultaneously on all such cubes, using only bounded-degree tests after fixing the exterior.
+\newpage
+\hd{12 \quad LOCAL CUBES}{Regularity inside a whole exterior cell}
+Fix a block as on page 11 and condition on the $d-b_1$ exterior primes. Let the columns of a cell be those outside $E$ matching a given exterior word. Two properties of the exteriors will be used.
+
+\sh{First property. Uniform size}
+Every cell has size $(1+o(1))M\mu$ with high probability. Indeed averaging over the block is convolution on the full $d$-cube by a probability measure of maximum mass $1/M$. Apply (10) at these centers and (8) to the low part. This gives a two-sided estimate on the auxiliary table. The property is exterior-measurable, so its marginal probability is the asserted one.
+
+More generally let $R_b$ retain the Fourier degrees through $D_b=\lceil B_b h/L\rceil$ inside the block, for any fixed $B_b$. Its full-cube convolution kernel is supported on block translations and has maximum mass in modulus at most $M^{-1}\sum_{l\le D_b}\binom{b_1}l=n^{-\alpha+o(1)}$ and counting norm $n^{o(1)}$. Thus, with probability tending to one, for each fixed $A$,
+\[
+                \max_y|(R_b X)(y)/\mu-1|\le h^{-A}.             \tag{13}
+\]
+Use (10) for the part above full degree $D$. On the low part $R_b$ only discards coefficients, so (8) applies. Equation (13) is an assertion on the final panel. We will not assume it on arbitrary conditional draws.
+
+\sh{Second property. No bad small products}
+For every fixed integer $r$, with high probability every even subset of $2$ through $4r$ distinct positions inside any one cell has absolute pool parity mean $\le h^{-2\eta}$. This is automatic for pairs. If it fails, choose an offending set of minimal even size $v\ge4$. By (3) the number of possible ordered sets is at most $n^{v-v\Delta+o(1)}$, with $\Delta=1-a(1+4\eta)-2\xi>1/2$.
+
+For its first $v-1$ positions all nonempty even parities are small. Expanding one slot up to reversal shows that they have the same sign there with probability at most $2^{-(v-2)}(1+O_r(h^{-2\eta}))$. On the exterior the cost is at most $n^{-(1-\alpha)(v-2)+o(1)}$, allowing the injection factor. The combined exponent is
+\[
+                      2-v\Delta+\alpha(v-2)<0
+\]
+for all $v\ge4$ if $\alpha<2\Delta-1$. This choice precedes the choice of $r$. Summing over the finitely many sizes and blocks proves the assertion.
+\newpage
+\hd{13 \quad LOCAL CUBES}{A centered matrix with no unknown means}
+Within one $M$-point cube let $V$ consist of Euclidean-orthonormal Walsh columns of degrees $i$ with $|1-2i/b_1|\ge\omega$. Take $0<\omega<1$. Every row has squared norm
+$\vartheta=\operatorname{rank}(V)/M\le2e^{-b_1\omega^2/2}\le n^{-\delta}$ for a fixed $0<\delta<\alpha$, by the binomial tail. On this cube define
+\[
+       W_y=\frac{(X_y-(R_b X)_y)^2-X_y}{\mu},\quad
+       A=V^\top\diag(W)V,\qquad F_r=\operatorname{tr}(A^{2r}).
+\]
+We prove $\max\|A\|_{\op}=o_{\Pr}(1)$ over all cubes. Subtracting $X_y$ compensates for the Poisson variance even if different exposed classes have different rates.
+
+\sh{Conditional transfer}
+Fix $r$ sufficiently large in terms of $\delta$. Assume the two exterior properties on page 12, using only the cell size bound $2M\mu$ and small parities through $4r$. The unused pool loses $O(h)$ primes, which changes a parity average by $O(h/P)$. Consequently all prescribed sign tests up to common reversal through $4r$ positions in this cell have relative error $O_r(h^{-2\eta}+h/P)$ for a fresh row.
+
+Translate the block by an independent uniform word in the expectation. Translation does not change $F_r$ since $R_b$ commutes with it and each Walsh column changes only by a sign. Apply the centered slot calculation on page 7 inside the block. The test degree is $4r$. There is no irregular tuple or clipping. For any requested fixed $H_1$, take $B_b$ large enough to obtain
+\[
+          \E[F_r\mid\text{exterior}]
+             =\cT_b F_r+O(n^{-H_1}),                            \tag{14}
+\]
+where $\cT_b$ retains at most $D_b$ true slots inside the block. The signs in other block slots are fair in each comparison.
+
+For detail, partition at most $4r$ requested hits by their coincident positions. A term with $v$ positions costs at most $(2M\mu)^v M^{-v}$ before normalization. The slot error relative to $M^{-v}$ is smaller than any prescribed power of $n^{-1}$ by increasing $B_b$. In the cyclic trace expansion there are $M^{2r}$ label choices, each projection entry is at most one, and each row of $R_b$ has absolute sum $n^{o(1)}$. The polynomial coefficient cost is therefore at most $n^{2r+o(1)}$. This verifies (14) with arbitrary fixed precision. Its signed mass is $n^{o(1)}$.
+\newpage
+\hd{14 \quad LOCAL CUBES}{Uniform control of the compressed matrix}
+Fix one term in (14) and its exposed rows. The cell splits into $2^{|I|}=n^{o(1)}$ types. Given their sizes, the comparison allocates each type uniformly to its $M/2^{|I|}$ labels. Start with independent Poisson counts of these means per label, denoted by $\lambda_y$. Conditioning on the type totals recovers the allocations exactly. By Stirling the inverse conditioning probability is $\exp(n^{o(1)})$, including empty types. We have
+\[
+    \max_y\lambda_y\le 2\mu\,2^{D_b}=n^{o(1)},\qquad R_b\lambda=\lambda.
+\]
+
+\sh{Concentration before conditioning}
+Choose $0<\epsilon<\delta/100$. Clip independent counts above $n^\epsilon$. The chance of any clipping and the changes in the first two moments are $\exp(-n^{\Omega(1)})$. The row squared norm of $R_b$ is $M^{-1}\sum_{i\le D_b}\binom{b_1}i=n^{-\alpha+o(1)}$. Hoeffding's inequality for each row and a union bound give
+\[
+                 \|R_b(X-\lambda)\|_\infty\le n^{-\delta/4}
+\]
+except with probability $\exp(-n^{\Omega(1)})$. Clipping biases are negligible even after the row absolute sum. Replacing $R_b X$ by $\lambda$ in $W$ now changes the diagonal by $O(n^{\epsilon-\delta/4})$ on the no-clipping event.
+
+The replacement entries $((X_y-\lambda_y)^2-X_y)/\mu$ have mean zero before clipping and are independent. After clipping and centering their moduli are at most $n^{3\epsilon}$. For a row $v_y^\top$ of $V$ put $H_y=v_yv_y^\top$. Since $\sum H_y=I$ and $H_y^2=\vartheta H_y$, matrix Bernstein bounds the norm of the compressed centered diagonal by $n^{-\delta/4}$ except with probability $\exp(-n^{\Omega(1)})$. The summand norms are at most $n^{3\epsilon-\delta}$ and the variance parameter is at most $n^{6\epsilon-\delta}$. This proves $\|A\|_{\op}\le n^{-\delta/6}$ with the same type of error.
+
+\sh{Returning to the injection}
+The bounds survive conditioning. There the counts are deterministically at most $2M\mu$, so $F_r\le n^{O_r(1)}$. Each comparison expectation is at most $n^{1-r\delta/3}$ plus a negligible error. In (14) take $H_1>6$ and $r\delta/3>7$. Markov at norm $1/h$ and a union over at most $O(n)$ cubes give the claimed bound. For each block condition only on its own good exterior, and then add the probability of a bad exterior.
+\newpage
+\hd{15 \quad THE ORIGINAL CLOCK}{From the matrix to actual cells}
+For any Euclidean unit vector $u$ in the range of $V$ put $t=\sum_y |u_y|^2 (X_y-\mu)^2/\mu$. Equations (13)--(14) and page 14 give, uniformly in the vector and the cubes, on events of probability tending to one,
+\[
+   \sqrt t\le \left(\sum_y |u_y|^2X_y/\mu+o(1)\right)^{1/2}+o(1)
+           \le (1+\sqrt{t/\mu}+o(1))^{1/2}+o(1).
+\]
+Here (13) is used with $A$ large since $\mu\asymp h^2$. Thus $t\le1+o(1)$. The standardized count with $X$ centered instead at $\mu_0$ and divided by $\sqrt{\mu_0}$ has the same bound since $\mu_0-\mu\le n^{-\beta}\mu_0$.
+
+On $Z_y<-R_0$ the auxiliary count is no larger than the original count. The squared mass of $u$ there is therefore at most $2/R_0^2$. By duality the orthogonal projection of any supported $v$ onto the range of $V$ has norm at most $\sqrt2\|v\|/R_0$. On its complement the block's single-flip eigenvalues have magnitude below $\omega$. Sum squared norms on the separate cubes, then take the convex combination of the block operators with weights $b_1/d$. This proves (12).
+
+\sh{The empirical central distribution}
+At depths $j$ and $j+1$ the empirical standardized count converges in probability to a standard normal. At depth $j$ the pair of counts at a uniform word and its single flip converges empirically to two independent standard normals. We give details to separate this from the much harder question of exponential tails.
+
+For any fixed total degree and a fixed number of distinct translated names, the mixed falling factorial moments of $X^\cl$, divided by the matching power of $\mu$, equal $1+O_A(h^{-A})$ for every fixed $A$, uniformly in the offsets. To see this apply (7) by linearity. In the comparison all assigned positions are distinct. Restore independent position summations in each short-row term at cost $n^{-1+o(1)}$, since $2^{D O(1)}=n^{o(1)}$ bounds the normalized tests on the exposed slots. This is only an evaluation of the polynomial.
+
+Expand back into centered slots. At active order $u\ge1$ each chosen slot selects a nonempty even subset of the $r$ test positions by the common sign average. Each position contributes a coefficient $a_S$ on its incident row primes, times fixed signs, with $a_\varnothing=1$.
+\newpage
+\hd{16 \quad THE ORIGINAL CLOCK}{The directional estimate}
+For $u\le u_0=\lfloor\log X/(2\log(2Y))\rfloor$ sort the $u$ prime values after taking absolute values and summing the incidence patterns. This sum is symmetric. Each variable occurs at least twice, so the sum of any pattern over increasing primes is at most the product of the counting $\ell^2$ norms of its nonconstant factors. Indeed extend factors by zero off increasing sequences, discard remaining order constraints and apply H\"older in each variable with exponent its multiplicity, then bound that norm by the $2$-norm. The ordinary sieve on page 8 with $l=1$ bounds each by $O(\sqrt h)$. Thus order $u$ costs at most
+\[
+            \binom du\binom Pu^{-1}2^{ru}(C\sqrt h)^r .
+\]
+This sums to $O_A(h^{-A})$ above a sufficiently large fixed cutoff. Below that cutoff use Siegel--Walfisz on a nonempty factor. For $u_0<u\le D$ a factor has size $v\ge 2u/r\gg h/L$, so its mean absolute value is $n^{-\Omega(1)}$ by page 8, while $\binom{d-v}{u-v}\binom{d}{v}=\binom{u}{v}\binom{d}{u}=n^{o(1)}$ and the other factors have modulus at most one. This proves the moment claim.
+
+Since $\mu$ is polynomial, centering gives the corresponding Gaussian moments. For the variance of an empirical monomial use a second independent uniform center, which amounts to averaging over a second offset. Overlap occurs with probability $O(1/N)$ and costs at most polynomial moments by the same calculation with coincident names merged. Thus all fixed empirical moments converge in probability. Normal moment determinacy gives weak convergence, also for pairs averaged over directions. Undo clipping by page 6. Restoring $E$ touches at most $|E|$ labels, an $o(1)$ fraction, and the change of normalization is negligible for weak convergence.
+
+\sh{Proof of (11)}
+Pass to any subsequence with $v=m/Q$ convergent. Write $v$ also for its limit in the limiting expressions. Put $f_y^2=n(1-1/Q)^{S_y}$ and $g_y=\sqrt n(1-1/(2Q))^{S_y}$ at depth $j$. On compact standardized ranges these tend to $\lambda e^{-\sqrt v Z-v/2}$ and $\sqrt\lambda e^{-\sqrt v Z/2-v/8}$. Their Gaussian means are $\lambda$ and $\sqrt\lambda$, respectively. Truncating proves the marginal lower bound for both loads, using $2Q$ at depth $j+1$.
+
+The average merged load over deleted directions is $\langle g,P_{\rm flip}g\rangle$. Write $g=w+u$ with $u$ on $Z<-R_0$ and $w$ elsewhere. The pair limit gives $\langle w,P_{\rm flip}w\rangle\le\lambda+o_{\Pr}(1)$ for fixed $R_0$. Also $\|g\|^2\ll1+\Lambda_j$ by comparing $g^2$ to $f^2$ below $2Qm$, and bounding it by $ne^{-2m}$ above. By (12) the other terms cost $O((\omega+2/R_0)(1+\Lambda_j))$.
+\newpage
+\hd{17 \quad THE ORIGINAL CLOCK}{An unconditional form of (B14)}
+The directional average of $(\lambda-\Lambda_{j+1})_+$ tends to zero in probability by exchangeability, boundedness and the marginal lower bound. Combining with page 16, then taking $\omega$ small and $R_0$ large, gives the same conclusion for the average absolute error divided by $1+\Lambda_j$. Selecting the actual last direction by exchangeability proves (11).
+
+Fix $0<s<1$, $t=1-s$. Let $H_q(S)$ be the generating function at $s$ of the number of empty boxes in $S$ independent uniform draws on $q$ boxes. Put $F_k=\prod_y H_{2^k}(S_y)$ on the true depth-$k$ cells. Thus $F_0=s^U$. Write $\mathcal B_k(f)=\E[f(\text{next row})-\E_0 f]$. Here $\E_0$ keeps the first $h-k$ rows and averages over independent fair signs at the same positions in the next row. Let $\mathcal F_k$ evaluate $F_{k-1}$ after the indicated split. Its fair average is $F_k$ by the splitting identity.
+
+At $k=j+1$ set $Y_0=\Lambda_{j+1}$ and $X_0$ equal to $\Lambda_j$ evaluated after the indicated split. Define $c_0=t(1+\lambda)$ and $\mathcal G=1-\exp[-c_0(X_0-Y_0)/(1+Y_0)]$. We obtain
+\[
+ \E s^U-e^{-t\lambda}=
+     \sum_{k=1}^j\mathcal B_k(\mathcal F_k)
+       -e^{-t\lambda}\mathcal B_{j+1}(\mathcal G)+o(1).           \tag{15}
+\]
+Indeed on the true row (11) gives $e^{-tX_0}=e^{-t\lambda}(1-\mathcal G)+o_{\Pr}(1)$. For bounded $X_0$ use $Y_0=\lambda+o_{\Pr}(1)$ there. On subsequences where $X_0$ diverges and (11) holds pointwise both exponentials vanish, since $Y_0=o(X_0)$. Both tests are bounded.
+
+On a fair split $\E_0 X_0=Y_0$ and $\Var_0 X_0\ll Y_0/Q$. Indeed with $q=2Q$, $w_y=q(1-1/q)^{S_y}$, $z=(q-1)^{-2}$, each variance is $w_y^2(( (1+z)^{S_y}+(1-z)^{S_y})/2-1)$. The bracket times $w_y$ is $O(q^{-1}(S_y/q)^2e^{-S_y/(2q)})$ by the binomial series. Thus $\E_0|\mathcal G|\ll_s Q^{-1/2}$ with constants also depending on $x$.
+
+Finally $F_j=e^{-t\Lambda_j}+o(1)$ uniformly by the deterministic allocation bound (28) of \emph{Antipodal Load}, recalled on page 18. Telescope $F_0-F_j$ to get (15). For the globally even functions here, Taylor expansion of the sign average at coordinate means $r x_i$ from $r=0$ to $1$ yields exactly the bilinear kernels of (B1)--(B2), since the first derivative vanishes. Thus (15) is the stated signed comparison. Its right side tending to zero for a dense set of $s$ is equivalent to the Poisson law by uniqueness of the probability generating function.
+\newpage
+\hd{18 \quad PROOFS AND SOURCES}{The allocation bound and the remaining task}
+\sh{The deterministic estimate used on page 17}
+For any collection of cells let $W=\sum_y w_y$, $w_y=q(1-1/q)^{S_y}$. Write $G(s)$ for the product of the independent allocation generating functions, and $V$ for the number of empty boxes in that calculation. Then for fixed $s\in(0,1)$, $q\ge2$,
+\[
+               0\le e^{-(1-s)W}-G(s)\ll_s (1+\log q)^2/q .
+\]
+For $W>0$ choose a box proportionally to its empty probability and redistribute its occupants independently among the other boxes of that parent. The result has the conditional law given that the chosen box is empty. The resulting total $V^*$ satisfies $V^*-1\le V$. Hence for $0<r<1$,
+\[
+   0\le G'(r)-WG(r)=W\E[r^{V^*-1}-r^V]\le W^2-\E(V)_2 .
+\]
+Integration gives an upper error of at most $(W^2-\E(V)_2)/W$. If $W>2\log q/(1-s)$ use $e^{-(1-s)W}$ instead. Otherwise, counting pairs within each parent bounds the numerator by $\sum_y w_y^2(1/q+S_y/(q-1)^2)$. Use $S_y/q\le\log(q/w_y)$ and $\max_{w\le\min(W,q)}w\log(q/w)\le W\log q+1$ to finish. At $W=0$ equality is immediate.
+
+\sh{Inputs and attribution}
+\pr{Arithmetic_Covering}{\emph{Arithmetic Covering}, sections 1--5} provides the regular-tuple method and states the time bound under Dirichlet GRH. \pr{Antipodal_Load}{\emph{Antipodal Load}, sections 2--3, 5--6 and 9} supplies the matrix and deletion strategy and the allocation argument just reproduced. \href{https://github.com/tuomasvp/prism-prime-panel-covering/blob/main/manuscripts/Prism_Directional_Covering.md\#L942-L955}{\emph{Directional Covering}, sections S and B} gives the conditional comparisons that motivate (15) and the refinement below. These earlier December manuscripts by the author provide the baseline framework; the present paper adapts their arguments and adds the clipping, centering, interpolation, and local-cube estimates above.
+
+The two sieve bounds are the ordinary multiplicative large sieve and D. R. Heath-Brown's real-character inequality, Corollary 2, \emph{Acta Arithmetica} 72 (1995), 235--275. See \href{https://arxiv.org/pdf/2505.09637\#page=1}{Z. Liu, equations (1)--(2)} for both forms. The real bound has factor $(QZ)^\xi(Q+Z)$ times $\sum_{uv=\square}|a_u a_v|$. The ordinary bound has factor $Q^2+Z$ times $\sum |a_u|^2$. Page 8 uses \href{https://mathworld.wolfram.com/Siegel-WalfiszTheorem.html}{Siegel--Walfisz}, with possibly ineffective thresholds. Page 14 uses \href{https://arxiv.org/pdf/1004.4389\#page=4}{J. Tropp, Theorem 1.4} for independent self-adjoint summands, on both signs.
+
+\sh{AI-Assistance Disclosure}
+{\small Proof exploration, manuscript drafting, multi-role internal mathematical auditing, verification scripting, and \LaTeX{} typesetting were conducted with AI assistance (OpenAI Astra 6.3). All theorems and proofs in this paper are unconditional and do not rely on numerical or symbolic computation; the accompanying verification archive is provided solely as an independent sanity check on finite identities and instances. Independent human peer review and formal historical priority remain unestablished.}
+
+\panel{The unproved estimate is cancellation in (15). The remaining pages give a shorter comparison and locate the part of its starting value that could differ from the prediction.}
+\newpage
+\hd{19 \quad A SHORTER COMPARISON}{Where the excess can actually lie}
+Continue at $T_0$, writing $S_y$ for the original counts with $k$ rows left. The following estimate concerns their lower tail. The expectation $\E_y$ is uniform over the cells of this realized panel.
+
+\panel{\tagline{Theorem D}For every fixed $A>0$ there are constants $\kappa>0$ and $K>0$ such that, for
+\[
+  k_*=\left\lceil\log_2\frac{m}{\kappa L}\right\rceil,\quad
+  q=2^{k_*},\quad \mu_0=qm,\quad Z_y=(S_y-\mu_0)/\sqrt{\mu_0},
+  \qquad \mathcal T=\{y:Z_y<-K\sqrt L\},
+\]
+with probability tending to one
+\[
+ \frac{|\mathcal T|}{2^{h-k_*}}\le h^{-A},\qquad
+ \left|\E_y n(1-1/q)^{S_y}\ind_{\{y\notin\mathcal T\}}-\lambda\right|
+       \le h^{-A}.                                               \tag{16}
+\]
+Thus $W=\E_y n(1-1/q)^{S_y}\ind_{\{y\in\mathcal T\}}$ accounts for the entire possible excess in $\Lambda_{k_*}$ up to an absolute error $h^{-A}$. The cutoff and the depth are deterministic.}
+
+\sh{Consequence at the exact clock}
+For $0<s<1$, $t=1-s$, use the tests of page 17. Unconditionally,
+\[
+ \E s^U-e^{-t\lambda}=
+   \sum_{k=1}^{k_*}\mathcal B_k(\mathcal F_k)
+            -e^{-t\lambda}\E(1-e^{-tW})+o(1).                    \tag{17}
+\]
+Indeed $q\to\infty$, so page 18 and (16) evaluate $F_{k_*}$ with an error tending to zero in mean by boundedness. Telescope the remaining splits. This removes $\log_2\log h+O(1)$ row terms compared with (15). Formula (17) is another necessary and sufficient test on a dense set of $s$. For clarity, along any subsequence extract limits of all integer probabilities. The tails of the generating functions beyond index $M$ are bounded by $s^M$. Uniqueness of the power series forces the Poisson coefficients, whose sum is one. The converse follows by boundedness.
+
+\sh{Why the exceptional fraction is insufficient}
+The weight in (16) can reach $n$ on a single cell. Thus even a very small exceptional fraction can carry a nonvanishing excess. Equation (17) retains that weight inside a bounded test. Its contribution has a fixed sign, so a necessary consequence of the Poisson law is a nonnegative limit inferior for the sum of the remaining row comparisons.
+\newpage
+\hd{20 \quad GROWING MOMENTS}{An estimate inside each block}
+We strengthen pages 12--14 at depths $k_*$ and $0$. Here $\mu=T'/2^{h-k}$ lies between constant multiples of $h$ and $h^2$. Use the same block size parameter $\alpha$ and fix $0<\omega<1$. Choose $\delta$ as on page 13, decreasing it to satisfy $\delta<\alpha\log_2(4/3)$.
+
+Put $p=\lfloor c_2 L\rfloor$ with $c_2>0$ sufficiently small. Let $M_l(z)$ be the $l$th central Poisson moment polynomial. Its exponential generating function is $\exp(z(e^u-1-u))$. The coefficients count partitions into blocks of size at least two, so their sum is at most $l^l$. Within each block replace $R_b$ by the interpolation operator $J_b=\sum_j w_j P_{t_j}$ on page 10 using $t_0=1/2$ and $D_b=\lceil B_b h/L\rceil\ge D$. Put $B_y=(J_bX)_y$. We claim that simultaneously on all cubes and $1\le l\le 2p$, with high probability,
+\[
+ \left\|V^\top\diag\left(\frac{(X_y-B_y)^l-M_l(B_y)}{\mu^{l/2}}\right)V
+       \right\|_{\op}\le n^{-\delta/24},\qquad
+ \max_y |B_y/\mu-1|\le h^{-A'}                                  \tag{18}
+\]
+for any fixed $A'>0$. This interpolation controls the cost of raising a row sum to a growing power. Indeed $\|J_b\|_{\infty\to\infty}\le n^{C_b/L}$ for fixed $C_b$ depending on $B_b$. Its largest kernel entry is at most $n^{C_b/L}(3/4)^{b_1}$ in modulus. It fixes all degrees through $D_b$. Thus (10) and (8) prove the second assertion, and every row has squared norm at most $n^{-\delta}$ eventually.
+
+\sh{Uniform transfer for the first assertion}
+Fix integer $r$ with $r\delta>40$. The exterior parity test on page 12 still holds through $4rp$. Indeed (3) with $u=0$ has exponent $-v(\Delta-o(1))$ uniformly for $v\le4rp$. In its proof the large sieve constant depends only on $\xi$, the ordering factor $v!$ is $n^{o(1)}$, and $\log l_{\rm sieve}\le L+O(1)$ for the powering index. Thus the same negative margin on page 12 survives summation. Choose $4rc_2\log 2<\eta/2$. Relative slot errors are then $O(h^{-\eta})$ after summing at most $2^{4rp}$ parities, and second moments of the normalized tests are $O(h^{\eta/2})$. The Cauchy bound on page 7 applies.
+\newpage
+\hd{21 \quad GROWING MOMENTS}{Paying for the larger test}
+Apply (14) to the trace of the $2r$th power of the matrix in (18). The total degree is at most $4rp$. Fix $H_1=4r+10$. Choose $B_b$ large enough that the omitted slot orders cost at most $n^{-H_1-2r-4}$ relative to each normalized tuple. This only uses the preceding slot bounds. Then decrease $c_2$ so that $4rc_2 C_b<1$. The row sum cost is at most $n^{4rc_2C_b}$, the cyclic sum has at most $n^{2r}$ labels, and the remaining coefficients, partitions and factors $(2\mu)^{4rp}$ cost $n^{o(1)}$. This proves (14) to precision $n^{-H_1}$.
+
+\sh{Conditioning at the larger degree}
+In the Poisson comparison write $\lambda_y$ for the rates. They are at most $2\mu\,2^{D_b}$, and $J_b\lambda=\lambda$. Set $\epsilon=\delta/200$ and $D'=n^{\epsilon/p}$. Decrease $c_2$ so $\epsilon/(4c_2)>B_b+2$. Then $\max\lambda_y\le(D')^{1/4}$, and the logarithm of the inverse conditioning probability is $O(2^{D_b}h)=o((D')^{1/2})$. Clipping above $D'$ costs at most $\exp(-(D')^{3/4})$ in probability and in moments through $4p$ for large $h$, even summed over labels. This follows by the Poisson mass ratio beyond $D'$ and the bound $(e\lambda_y/j)^j$ for the mass at $j$.
+
+The row norm bound on page 20 and Hoeffding give $\max|B_y-\lambda_y|\le n^{-\delta/4}$ except with probability at most $\exp(-(D')^{3/4})+\exp(-n^{\delta/3})$, enlarging negligible terms if needed. On the good event replacing $B_y$ by $\lambda_y$ changes each diagonal by at most $n^{4\epsilon-\delta/4}$, by differentiating the polynomials on $|z|\le 2D'$. The replacement is centered before clipping. After clipping and centering, its size is at most $n^{4\epsilon}$ since $(D')^{2p}=n^{2\epsilon}$. Matrix Bernstein as on page 14 gives norm at most $n^{-\delta/6}$ including the errors, with the same type of exceptional probability.
+
+These bounds survive conditioning. Deterministically after conditioning the trace is at most $n^{O_r(p)}$. Each comparison expectation is at most $n^{1-r\delta/3}$ plus a negligible error. Using (14), Markov at norm $n^{-\delta/24}$ and a union bound over the cubes and orders proves (18). All decreases of $c_2$ were made after fixing the other constants.
+\newpage
+\hd{22 \quad PROOF OF THEOREM D}{The contribution from ordinary cells}
+Take $\omega=1/2$ in (18), and write $Z'_y=(X_y-B_y)/\sqrt{\mu_0}$. Since the constant vector belongs to $V$, averaging over the cubes gives for $1\le l\le 2p$
+\[
+  \E_y (Z'_y)^l=\E_y M_l(B_y)/\mu_0^{l/2}+O(n^{-\delta/24}).
+\]
+Here and below the high probability event in (18) is used with $A'$ as large as needed. Regard the right side as the centered moments of a Poisson variable of mean $B_y$ drawn after selecting $y$, in units $\sqrt{\mu_0}$. Both $2p$th moments are bounded by $(C p)^p$. Indeed $0<B_y\le2\mu_0$ and the centered exponential moment at either sign of $\sqrt p$ in these units is at most $e^{3p}$ by Taylor expansion. Use $|z|^{2p}\le (2p)!p^{-p}e^{\sqrt p|z|}$.
+
+Write $R=K\sqrt L$, $\gamma=n(1-1/q)^{\mu_0}=O_x(1)$ and $d_1=-\sqrt{\mu_0}\log(1-1/q)\le 2\sqrt{\kappa L}$. Choose $K$ so that $(4Cp/R^2)^p\le h^{-4A-20}$, then $\kappa$ small so that
+\[
+ e^{2d_1R}\le h,\qquad
+ e^{2d_1R}\left(\frac{2e d_1R}{p+1}\right)^{p+1}
+                   \le h^{-2A-6}.
+\]
+This is possible since $p\sim c_2 L$. The degree-$p$ Taylor polynomial of $\gamma e^{-d_1z}$ has that absolute accuracy up to a constant on $|z|\le 2R$. On $|z|>R/2$ its expected absolute contribution in either calculation is $O_x(h^{-4A-19})$, by bounding its modulus by $\gamma e^{2d_1R}(2|z|/R)^{2p}$. Its two means differ negligibly by the displayed moment comparison and coefficient sum $\le\gamma e^{d_1}$.
+
+In the Poisson calculation the untruncated exponential mean at $y$ is $\gamma\exp(B_y(-1/q-\log(1-1/q)))=\lambda+o(h^{-A})$. The second moment is $O_x(e^{2m/q})$, so the tail beyond $R/2$ is negligible by Cauchy. Here $\kappa<1$ and the tail probability is at most $h^{-4A-20}$. On unaffected labels $Z_y-Z'_y=(B_y-\mu_0)/\sqrt{\mu_0}$ is smaller than any required inverse power by (18). On $Z_y\ge-R$ the exponential is bounded by $O_x(h)$, and the deleted positions touch at most $n^{-\beta+o(1)}$ of the labels as a fraction. Thus the central region $|Z'|\le R/2$ gives $\lambda+o(h^{-A})$ after restoration, and the rest of the retained region costs $o(h^{-A})$. The same moment bound gives the fraction in (16).
+\newpage
+\hd{23 \quad GEOMETRY AT THE FINAL TIME}{If a word is missing, what lies nearby?}
+Let $\mathcal H$ be the set of actual holes at $T_0$. After seeing the entire panel choose any nonempty subset $S\subseteq\mathcal H$. Choose a word uniformly from $S$, then flip a uniformly random set of exactly $r$ coordinates. Let $p_r(S)$ denote the conditional probability of landing back in $S$. Use zero for the supremum if there are no holes.
+
+\panel{\tagline{Corollary}Unconditionally,
+\[
+       \sup_{\varnothing\ne S\subseteq\mathcal H,\ 1\le r<h}p_r(S)
+              \ \xrightarrow{\Pr}\ 0 .
+\]
+Moreover for constants $c_3,c_4>0$, with probability tending to one, simultaneously for these $S,r$,
+\[
+       p_r(S)\le \exp(-c_3\min(r,h-r))+\exp(-c_4 L^2).
+\]
+The case $r=h$ is excluded because every sign is then reversed. The same results hold if $\mathcal H$ is enlarged to all cells with count at most $(1-\epsilon)m$ for fixed $\epsilon>0$.}
+
+\sh{Proof}
+Use (18) at $k=0$ and any fixed $0<\omega<1$. On a block the $2p$th power of $|X-B|/\sqrt{\mu}$ compressed to $V$ has norm at most $(Cp)^p$ by (18) and the exponential moment bound on page 22. On the enlarged set $X\le(1-\epsilon)m$ and $B=(1+o(1))m$. By duality as on page 15, every vector supported there has squared projection onto these block modes bounded by $(4Cp/(\epsilon^2 m))^p$ times its squared norm. Sum over the disjoint cubes. Every global Walsh mode with $|1-2i/h|\ge\omega$ has at least one such block, by averaging its block degrees. Summing over the fixed blocks bounds the global squared leakage by $\exp(-c_4 L^2)$.
+
+On degree $i$ the averaging operator for $r$ flips has eigenvalue the mean product of $r$ draws without replacement among $i$ negative and $h-i$ positive signs. Complementing the sample preserves the modulus. Put $u=\min(r,h-r)$. For $\omega=1/2$ pair $\min(u,\lfloor h/16\rfloor)$ sample locations with distinct nonsample locations in a uniform permutation. Averaging the orientations cancels unless every pair agrees. At each step both signs have at least $h/8$ representatives left, so this probability is at most $(1-1/32)^{\min(u,\lfloor h/16\rfloor)}$. Apply the spectral bound to $\ind_S$ and divide by its squared norm. For bounded $u$ the eigenvalue modulus is at most $\omega^u+O(u^2/h)$ by coupling to replacement. Now let $\omega$ decrease to zero for bounded $u$ and use the exponential bound for the rest.
+\newpage
+\hd{24 \quad FINITE EVIDENCE}{Every panel through seven rows}
+For $h=4,5,6,7$, set $Y=h^3$ and $T=\lfloor n\log n\rfloor$. Use exactly the increasing prime list on page 1. The table gives the probability of complete coverage at this time. The comparison column uses the exact finite law of $T$ independent uniform words. The gap is arithmetic minus independent, in percentage points.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$h$ & $T$ & Panels & Complete & Arithmetic & Independent & Gap\\
+\midrule
+4 & 44 & 715 & 282 & 39.44\% & 34.70\% & $+4.74$\\
+5 & 110 & 33\,649 & 14\,034 & 41.71\% & 35.11\% & $+6.60$\\
+6 & 266 & 1\,947\,792 & 794\,524 & 40.79\% & 36.41\% & $+4.38$\\
+7 & 621 & 231\,917\,400 & 91\,984\,990 & 39.66\% & 36.63\% & $+3.03$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sh{Separating the effects of individual rows}
+At $h=7$, $P=56$ and $\ell_{621}=107\,473$. The mean number of holes is $0.904672$ compared with $0.981589$ under independent draws. Define $b_k(s)=\E F_{k-1}-\E F_k$, including $s=0$ by continuity. The columns below are in probability units. The last row of the prime table corresponds to $k=1$.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+$k$ & 1&2&3&4&5&6&7\\
+\midrule
+$b_k(0)$ & .006831&.005752&.004853&.004089&.003440&.002900&.002469\\
+$b_k(1/2)$ & .005391&.004579&.003887&.003290&.002777&.002346&.001998\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every entry has the same sign. The last split accounts for about $22.5\%$ of the completion gap. The seven-row calculation therefore gives no empirical support for explaining the discrepancy solely through that split. Neither convergence nor a fixed sign at larger heights follows.
+
+\sh{How to verify the counts}
+Each permutation of a row subset gives the same number of holes. Each retained prefix as an unordered set is uniform, and $F_k$ is invariant under reordering that prefix. Thus each expectation is an average over all subsets of the appropriate size. For $s=0,1/2$, the quantity $2^{q+kS}H_q(S)$ is an integer by inclusion--exclusion. The product denominator is $2^{n+kT}$ at each depth. All totals use integers before division. The archive contains the full histograms and integer totals. Python independently reproduces the C++ integer totals through $h=6$. For $h=7$, two C++ programs agree on every histogram bin. One uses Euler's criterion and groups column masks by row. The second uses tables of squares and stores each row as a bit set of columns. The tables here are rounded.
+\end{document}

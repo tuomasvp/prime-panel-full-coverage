@@ -1,0 +1,11 @@
+holes 0 91984990
+holes 1 86977394
+holes 2 39139419
+holes 3 11157423
+holes 4 2262398
+holes 5 348474
+holes 6 42783
+holes 7 4191
+holes 8 302
+holes 9 22
+holes 10 4

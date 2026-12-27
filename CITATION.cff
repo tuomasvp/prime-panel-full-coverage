@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use or reference this manuscript or verification suite, please cite it as below."
+title: "An Unconditional Bound for Full Coverage: Prime Sign Patterns, the Last Missing Words, and a Shorter Comparison"
+authors:
+  - family-names: "Peronvuo"
+    given-names: "Tuomas"
+    affiliation: "Independent Researcher"
+date-released: "2026-12-27"
+version: "1.0.0"
+keywords:
+  - "Legendre symbols"
+  - "prime panels"
+  - "coupon collector"
+  - "real-character large sieve"
+  - "matrix Bernstein inequality"
+  - "analytic number theory"
+license: "CC-BY-4.0"
